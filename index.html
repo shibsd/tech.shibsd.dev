@@ -1,41 +1,299 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>techssd</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Blogs — tech.shibsd.dev</title>
+
   <style>
-    body {
-      background-color: #1a1a1a;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      text-align: center;
+    * {
+      box-sizing: border-box;
     }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: #1a1a1a;
+      color: #fff;
+      font-family: "Times New Roman", Times, serif;
+      text-align: center;
+      padding: 24px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    /* Interactive Christmas accent */
+
+    .christmas-label {
+      --red: 50%;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      width: 54px;
+      height: 16px;
+      margin: 11px auto 21px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .christmas-label::before,
+    .christmas-label::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 0;
+      height: 2px;
+      pointer-events: none;
+    }
+
+    /* Green portion */
+
+    .christmas-label::before {
+      width: 100%;
+      background: #558365;
+    }
+
+    /* Red portion */
+
+    .christmas-label::after {
+      width: var(--red);
+      background: #ad4646;
+      transition: width 0.2s ease;
+    }
+
+    .christmas-label:hover {
+      transform: scale(1.4);
+    }
+
+    .christmas-label span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cursor-based colour movement */
+
+    .christmas-label:has(span:nth-child(1):hover) {
+      --red: 10%;
+    }
+
+    .christmas-label:has(span:nth-child(2):hover) {
+      --red: 23%;
+    }
+
+    .christmas-label:has(span:nth-child(3):hover) {
+      --red: 36%;
+    }
+
+    .christmas-label:has(span:nth-child(4):hover) {
+      --red: 50%;
+    }
+
+    .christmas-label:has(span:nth-child(5):hover) {
+      --red: 64%;
+    }
+
+    .christmas-label:has(span:nth-child(6):hover) {
+      --red: 77%;
+    }
+
+    .christmas-label:has(span:nth-child(7):hover) {
+      --red: 90%;
+    }
+
+    /* Text and links */
+
+    p {
+      font-size: 21px;
+      margin: 0 0 22px;
+      line-height: 1.45;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:hover {
+      color: #d1e3d1;
+    }
+
+    /* Email copy button */
+
+    .copy-btn {
+      background: transparent;
+      color: #999;
+      border: 1px solid #555;
+      border-radius: 4px;
+      padding: 3px 8px;
+      margin-left: 5px;
+      min-width: 72px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      color: white;
+      border-color: #558365;
+      transform: scale(1.1);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Christmas snowfall */
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .snow::before,
+    .snow::after {
+      content: "";
+      position: absolute;
+      inset: -200px 0 0;
+
+      background-image:
+        radial-gradient(2px 2px at 35px 45px, #fff 95%, transparent),
+        radial-gradient(1px 1px at 120px 135px, #fff 95%, transparent),
+        radial-gradient(1.5px 1.5px at 170px 85px, #fff 95%, transparent);
+
+      background-size: 200px 200px;
+      opacity: 0.17;
+      animation: snowfall 24s linear infinite;
+    }
+
+    .snow::after {
+      background-position: 70px 90px;
+      opacity: 0.09;
+      animation-duration: 38s;
+    }
+
+    @keyframes snowfall {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(200px);
+      }
+    }
+
+    /* Reduced motion accessibility */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .snow::before,
+      .snow::after {
+        animation: none;
+      }
+
+      .christmas-label,
+      .christmas-label::after,
+      .copy-btn {
+        transition: none;
+      }
+    }
+
   </style>
 </head>
-<body>
-  <div>
-    <h1>hello!</h1>
 
-    <p>Join With Me :
-      <a href="mailto:contact@shibsd.dev"
-         style="color: white;"
-         onclick="navigator.clipboard.writeText('contact@shibsd.dev').catch(() => {});">
-        contact@shibsd.dev
-      </a>
+<body>
+
+  <div class="snow" aria-hidden="true"></div>
+
+  <main>
+
+    <h1>NEW BLOGS ARE 'ON THE WAY'</h1>
+
+    <!-- Interactive Christmas accent -->
+
+    <div class="christmas-label" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Contact email and copy button -->
+
+    <p>
+      Join With Me :
+      <a href="mailto:contact@shibsd.dev">contact@shibsd.dev</a>
+
+      <button
+        type="button"
+        class="copy-btn"
+        onclick="copyEmail(this)"
+        aria-live="polite">
+        Copy
+      </button>
     </p>
 
-    <p>Visit My Portfolio:
+    <!-- Portfolio link -->
+
+    <p>
+      Visit My Portfolio:
       <a href="https://shibsd.dev"
-         style="color: white;"
          target="_blank"
          rel="noopener noreferrer">
         shibsd.dev
       </a>
     </p>
-  </div>
+
+  </main>
+
+  <!-- Email copying function -->
+
+  <script>
+
+    let copyTimer;
+
+    async function copyEmail(button) {
+      try {
+        await navigator.clipboard.writeText("contact@shibsd.dev");
+
+        button.textContent = "Copied! ✓";
+        button.style.color = "#558365";
+        button.style.borderColor = "#558365";
+
+        clearTimeout(copyTimer);
+
+        copyTimer = setTimeout(() => {
+          button.textContent = "Copy";
+          button.style.color = "";
+          button.style.borderColor = "";
+        }, 1500);
+
+      } catch {
+        window.prompt("Copy this email:", "contact@shibsd.dev");
+      }
+    }
+
+  </script>
+
 </body>
 </html>
